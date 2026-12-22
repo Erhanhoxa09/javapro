@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!-- Ekran tasarımı. fx:controller: butonların çalıştıracağı metotlar OtelController sınıfındadır -->
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.otel.OtelController"
+            style="-fx-background-color: #f3f6fb;">
+
+  <!-- ÜST KISIM: Başlık -->
+  <top>
+    <VBox spacing="5" style="-fx-background-color: #172c4b;">
+      <padding><Insets top="18" right="24" bottom="18" left="24"/></padding>
+      <Label text="MAVİ OTELLER ZİNCİRİ"
+             style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+      <Label text="Otel Zinciri ve Dinamik Rezervasyon Sistemi"
+             style="-fx-text-fill: #cbd5e1; -fx-font-size: 13px;"/>
+    </VBox>
+  </top>
+
+  <!-- SOL KISIM: Rezervasyon formu -->
+  <left>
+    <VBox spacing="10" prefWidth="290" style="-fx-background-color: white; -fx-border-color: #e2e8f0;">
+      <padding><Insets top="20" right="18" bottom="20" left="18"/></padding>
+      <Label text="Yeni Rezervasyon" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+      <Label text="Otel"/>
+      <ComboBox fx:id="otelKutusu" onAction="#odalariListele" prefWidth="254"/>
+      <Label text="Giriş Tarihi"/>
+      <DatePicker fx:id="girisTarihi" onAction="#odalariListele" editable="false" prefWidth="254"/>
+      <Label text="Çıkış Tarihi"/>
+      <DatePicker fx:id="cikisTarihi" onAction="#odalariListele" editable="false" prefWidth="254"/>
+      <Label text="Ad Soyad"/>
+      <TextField fx:id="adSoyadAlani" promptText="Örn. Ayşe Demir"/>
+      <Label text="Telefon (11 rakam)"/>
+      <TextField fx:id="telefonAlani" promptText="Örn. 05321234567"/>
+
+      <Button text="REZERVASYON YAP" onAction="#rezervasyonYap" prefWidth="254"
+              style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold;"/>
+
+      <Label wrapText="true" style="-fx-text-fill: #64748b; -fx-font-size: 11px;"
+             text="Dinamik fiyat: Yaz aylarında +%25, otelin en az yarısı doluysa +%20"/>
+    </VBox>
+  </left>
+
+  <!-- ORTA KISIM: Odalar ve rezervasyonlar -->
+  <center>
+    <VBox spacing="10">
+      <padding><Insets top="18" right="20" bottom="16" left="20"/></padding>
+
+      <HBox alignment="CENTER_LEFT">
+        <Label text="Odalar" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="dolulukLabel" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+      </HBox>
+      <TableView fx:id="odaTablosu" prefHeight="185" minHeight="185">
+        <columns>
+          <TableColumn fx:id="odaNoSutunu" text="Oda No" prefWidth="120"/>
+          <TableColumn fx:id="odaTipSutunu" text="Oda Tipi" prefWidth="180"/>
+          <TableColumn fx:id="odaDurumSutunu" text="Durum" prefWidth="180"/>
+          <TableColumn fx:id="odaFiyatSutunu" text="Toplam Fiyat" prefWidth="200" sortable="false"/>
+        </columns>
+      </TableView>
+
+      <HBox alignment="CENTER_LEFT">
+        <Label text="Tüm Rezervasyonlar" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="gelirLabel" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+      </HBox>
+      <TableView fx:id="rezervasyonTablosu" VBox.vgrow="ALWAYS">
+        <columns>
+          <TableColumn fx:id="noSutunu" text="No" prefWidth="45"/>
+          <TableColumn fx:id="musteriSutunu" text="Müşteri" prefWidth="145"/>
+          <TableColumn fx:id="telefonSutunu" text="Telefon" prefWidth="105"/>
+          <TableColumn fx:id="otelSutunu" text="Otel" prefWidth="100"/>
+          <TableColumn fx:id="odaSutunu" text="Oda" prefWidth="110"/>
+          <TableColumn fx:id="girisSutunu" text="Giriş" prefWidth="95"/>
+          <TableColumn fx:id="cikisSutunu" text="Çıkış" prefWidth="95"/>
+          <TableColumn fx:id="fiyatSutunu" text="Fiyat" prefWidth="100" sortable="false"/>
+        </columns>
+      </TableView>
+
+      <HBox spacing="12" alignment="CENTER_LEFT">
+        <Label fx:id="mesajLabel" wrapText="true"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Seçili Rezervasyonu İptal Et" onAction="#rezervasyonIptal"
+                style="-fx-background-color: #fee2e2; -fx-text-fill: #b91c1c;"/>
+      </HBox>
+    </VBox>
+  </center>
+</BorderPane>
